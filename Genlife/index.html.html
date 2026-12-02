@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<title>Discover Your Path | Gen Life</title>
+<style>
+:root{--bg:#080808;--panel:#121212;--panel2:#191919;--gold:#d5c45b;--gold2:#f0df79;--muted:#aaa;--line:#343434;--white:#f7f5eb}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -15%,#343018 0%,#111 34%,var(--bg) 72%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+.wrap{width:min(760px,calc(100% - 30px));margin:28px auto 50px}
+.brand{border:1px solid #786d31;border-radius:16px;background:linear-gradient(115deg,#050505,#15140d 70%,#080808);padding:24px 26px 20px;position:relative;overflow:hidden;box-shadow:0 14px 45px #0008}
+.brand:after{content:"";position:absolute;right:-22px;bottom:-48px;width:230px;height:150px;border:2px solid #b8a943;border-radius:80% 0 80% 0;transform:rotate(-23deg);opacity:.65}
+.brand:before{content:"";position:absolute;right:13px;bottom:-27px;width:185px;height:112px;border-top:2px solid #c6b74d;border-radius:70%;transform:rotate(-25deg);opacity:.6}
+.brandname{font-size:clamp(2.4rem,8vw,4.5rem);font-weight:950;letter-spacing:-.08em;line-height:.85}
+.tag{letter-spacing:.32em;font-size:.75rem;color:#ddd;margin:12px 0 0 4px}
+.brand small{display:block;color:var(--gold);letter-spacing:.22em;text-transform:uppercase;margin-top:17px;font-size:.65rem}
+.card{margin-top:17px;background:linear-gradient(145deg,#171717,#101010);border:1px solid #38352a;border-radius:15px;padding:clamp(20px,5vw,32px);box-shadow:0 15px 35px #0005}
+h1,h2,h3,p{margin-top:0}
+h1{font-size:clamp(1.65rem,5vw,2.25rem);margin-bottom:10px}
+h2{font-size:1.35rem;margin-bottom:8px}
+p{line-height:1.65;color:#d0cec5}
+.gold{color:var(--gold2)}
+.kicker{font-size:.72rem;text-transform:uppercase;letter-spacing:.2em;color:var(--gold);font-weight:750;margin-bottom:12px}
+.muted{color:var(--muted);font-size:.92rem}
+.field{display:block;margin:18px 0 0}
+.field span{display:block;color:#e9e4ce;font-size:.9rem;margin-bottom:8px}
+input[type=text],input[type=email]{width:100%;background:#090909;border:1px solid #454238;border-radius:9px;padding:14px;color:white;font:inherit;outline:none}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #d5c45b22}
+.progressrow{display:flex;justify-content:space-between;gap:12px;color:#c6c1ae;font-size:.82rem;margin:0 0 10px}
+.track{height:7px;background:#333;border-radius:20px;overflow:hidden;margin-bottom:26px}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#8e812f,var(--gold2));transition:width .35s ease;border-radius:20px}
+.question{font-size:1.25rem;line-height:1.4;margin-bottom:19px}
+.options{display:grid;gap:11px}
+.option{display:flex;align-items:flex-start;gap:12px;border:1px solid #393939;background:#0c0c0c;border-radius:11px;padding:14px;cursor:pointer;transition:.18s}
+.option:hover{border-color:#9e9146;transform:translateY(-1px)}
+.option.selected{border-color:var(--gold);background:#292512;box-shadow:inset 0 0 0 1px #b8a84b}
+.option input{accent-color:var(--gold);margin-top:4px;flex:0 0 auto}
+.option b{color:var(--gold2);margin-right:5px}
+.actions{display:flex;justify-content:space-between;gap:12px;margin-top:26px}
+button{border:0;border-radius:9px;padding:13px 21px;font:inherit;font-weight:750;cursor:pointer}
+.primary{background:var(--gold);color:#111}
+.primary:hover{background:var(--gold2)}
+.secondary{background:#252525;color:#eee;border:1px solid #454545}
+button:disabled{opacity:.35;cursor:not-allowed}
+.hidden{display:none!important}
+.resulttype{font-size:clamp(1.7rem,6vw,2.5rem);color:var(--gold2);line-height:1.12;margin:6px 0 15px}
+.resultbox{background:#0a0a0a;border:1px solid #5b5126;border-radius:13px;padding:20px;margin:18px 0}
+ul{padding-left:22px;color:#e0ded5;line-height:1.8}
+.pills{display:flex;flex-wrap:wrap;gap:8px;margin:13px 0}
+.pill{border:1px solid #5d542d;color:#e6d879;background:#211e10;border-radius:30px;padding:7px 11px;font-size:.83rem}
+.scoregrid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin:18px 0}
+.score{background:#0a0a0a;border:1px solid #37332a;border-radius:10px;text-align:center;padding:12px 5px}
+.score strong{display:block;color:var(--gold2);font-size:1.35rem}
+.score span{font-size:.78rem;color:#bbb}
+.note{border-left:3px solid var(--gold);padding:10px 14px;background:#201e14;color:#d8d3bd;font-size:.88rem;line-height:1.6}
+.footer{text-align:center;color:#777;font-size:.76rem;margin:22px 0}
+@media(max-width:480px){.wrap{margin:14px auto 35px}.brand{padding:21px}.actions button{padding:12px 16px}.scoregrid{gap:6px}.score{padding:10px 2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="brand">
+  <div class="brandname">GENLIFE</div>
+  <div class="tag">Join the movement</div>
+  <small>Discover your path</small>
+</header>
+
+<main>
+<section id="intro" class="card">
+  <div class="kicker">A Gen Life personality experience</div>
+  <h1>Discover Your <span class="gold">Path</span></h1>
+  <p>Take this short quiz to explore your personality type, strengths, areas for growth, and suggested university majors.</p>
+  <p class="muted">Answer honestly — there are no right or wrong answers. Choose the option that feels most like you.</p>
+  <label class="field"><span>Name</span><input id="name" type="text" autocomplete="name" placeholder="Your name"></label>
+  <label class="field"><span>E-mail <span class="muted">(optional)</span></span><input id="email" type="email" autocomplete="email" placeholder="you@example.com"></label>
+  <div class="note" style="margin-top:20px">Your answers are used in this browser session to calculate your result. This standalone page does not send or store your name, email, or answers.</div>
+  <div class="actions" style="justify-content:flex-end"><button class="primary" id="start">Start the quiz →</button></div>
+</section>
+
+<section id="quiz" class="card hidden">
+  <div class="progressrow"><span id="sectionName">How you think & solve problems</span><span id="counter">Question 1 of 8</span></div>
+  <div class="track"><div class="fill" id="fill"></div></div>
+  <div class="kicker" id="qnum">QUESTION 01</div>
+  <h2 class="question" id="prompt"></h2>
+  <div class="options" id="options"></div>
+  <div class="actions">
+    <button class="secondary" id="back">← Back</button>
+    <button class="primary" id="next" disabled>Next →</button>
+  </div>
+</section>
+
+<section id="result" class="card hidden">
+  <div class="kicker">Your Gen Life result</div>
+  <p class="muted" id="greeting"></p>
+  <div class="resulttype" id="resultTitle"></div>
+  <p id="profile"></p>
+  <div class="scoregrid" id="scoregrid"></div>
+  <div class="resultbox">
+    <h2 class="gold">Your strengths</h2><p id="strength"></p>
+    <h2 class="gold" style="margin-top:20px">An area to work on</h2><p id="weakness"></p>
+    <h2 class="gold" style="margin-top:20px">Growth advice</h2><p id="advice"></p>
+  </div>
+  <h2>Suggested majors</h2>
+  <div class="pills" id="majors"></div>
+  <div class="note">This quiz is a reflection tool, not a scientific or clinical assessment. Use the suggestions as ideas to explore, not as a decision made for you.</div>
+  <div class="actions">
+    <button class="secondary" id="restart">↻ Retake quiz</button>
+    <button class="primary" id="print">Save result / Print</button>
+  </div>
+</section>
+</main>
+<div class="footer">GEN LIFE · JOIN THE MOVEMENT</div>
+</div>
+<script>
+const questions = [
+ {section:"How You Think & Solve Problems",q:"When faced with a challenge, your first instinct is to…",a:["Look for creative or unusual angles to solve it.","Break it into logical steps and analyze each part.","Ask people for input and collaborate.","Take action immediately and figure things out as you go."]},
+ {section:"How You Think & Solve Problems",q:"You understand something best when…",a:["You visualize it (diagrams, images, examples).","You see numbers, patterns, or data behind it.","You talk about it with someone else.","You try it yourself hands-on."]},
+ {section:"How You Think & Solve Problems",q:"Which statement feels most like you?",a:["My ideas are always ahead of me.","I like when things make sense.","I read emotions and social cues well.","I like practical tasks that I can touch, fix, or build."]},
+ {section:"Strengths & Weaknesses",q:"Your biggest strength is…",a:["Creativity and imagination","Logic and structured thinking","Communication and empathy","Practical skills and perseverance"]},
+ {section:"Strengths & Weaknesses",q:"Your biggest weakness is usually…",a:["Difficulty staying consistent","Overthinking and perfectionism","Getting affected by people’s emotions","Rushing decisions or skipping details"]},
+ {section:"Strengths & Weaknesses",q:"When working in a team, you naturally become…",a:["The idea generator","The planner/analyst","The mediator/communicator","The executor who gets things done"]},
+ {section:"What Motivates You Most",q:"What kind of problems excite you?",a:["Solving real-world human issues using creativity","Finding patterns, analyzing systems, or understanding how things work","Helping people grow, learn, or feel better","Building, repairing, designing, or creating useful objects"]},
+ {section:"What Motivates You Most",q:"You feel most satisfied when…",a:["You make something original","You figure out a difficult concept","You support someone or make an impact","You see your work physically completed"]}
+];
+const types = {
+ A:{name:"Creative Thinker",profile:"Ideas, imagination, expressive, strong in originality and design.",strength:"Creativity and original thinking.",weakness:"Consistency.",advice:"Build routines so your ideas can turn into reality.",majors:["Digital Arts","Architecture","Graphic Design","Media","Marketing"]},
+ B:{name:"Analytical Mind",profile:"Logical, structured, curious about how systems work.",strength:"Logic and structured thinking.",weakness:"Overthinking.",advice:"Not everything needs to be perfect — trust your decisions.",majors:["Computer Science","Engineering","AI & Data Science","Medicine","Economics"]},
+ C:{name:"Social Communicator",profile:"Empathetic, good with people, leadership and communication.",strength:"Communication and empathy.",weakness:"Emotional overload.",advice:"Set boundaries and protect your energy.",majors:["Psychology","Business","Law","Education","HR/Management"]},
+ D:{name:"Practical Doer",profile:"Hands-on, decisive, action-driven, technical. You love building and creating.",strength:"Practical skills and perseverance.",weakness:"Rushing.",advice:"Slow down slightly to check details before acting.",majors:["Robotics & Embedded Systems","Engineering","IT & Networking","Applied Sciences"]}
+};
+const mixed = {
+ AB:{name:"The Visionary Strategist",profile:"You mix creativity with logic. You’re original and organized — the ideas you create actually make sense and can be turned into systems.",strength:"Designing solutions that are both innovative and effective.",weakness:"Switching between imagination and structure sometimes slows momentum.",advice:"Build prototypes early — your ideas are strongest when tested.",majors:["Architecture","UI/UX Design","Product Design","Tech Innovation","Computer Science with creativity-based electives"]},
+ AC:{name:"The Creative Influencer",profile:"You understand people deeply and express ideas in ways that inspire others.",strength:"Communication + imagination = strong storytelling and leadership.",weakness:"Emotional burnout or losing focus.",advice:"Protect your energy — your creativity depends on it.",majors:["Media & Communication","Marketing","Digital Arts","Psychology","Content Creation / Journalism"]},
+ AD:{name:"The Creative Builder",profile:"You don’t just imagine ideas — you make them real.",strength:"Creativity with action; you bring concepts into physical or practical form.",weakness:"Impatience; sometimes starting before planning.",advice:"Slow down 10% — your projects will be even better.",majors:["Engineering","Architecture","Robotics","Industrial Design","Game Development"]},
+ BC:{name:"The Scientific Leader",profile:"You combine logic with social intelligence. You can understand problems deeply and explain them clearly.",strength:"Leadership in scientific or technical groups.",weakness:"Overthinking others’ reactions.",advice:"Trust your calm logic in social situations.",majors:["Medicine","Business Analytics","Engineering Management","Psychology","Data Science (team-focused roles)"]},
+ BD:{name:"The Technical Problem-Solver",profile:"Logical + hands-on. You love figuring out why things work and fixing them.",strength:"Reliability, precision, and technical skills.",weakness:"Risk of over-focusing on details.",advice:"Lift your head up occasionally — see the bigger picture.",majors:["Engineering (all fields)","CS & AI","Robotics & Embedded Systems","Networking","Applied Physics"]},
+ CD:{name:"The Grounded Leader",profile:"You’re people-oriented but you don’t just talk — you act.",strength:"Leading teams, solving problems under pressure, helping others practically.",weakness:"Taking on too many responsibilities.",advice:"Learn to delegate — not everything is your responsibility.",majors:["Business","Education","Nursing","HR","Management Engineering"]}
+};
+const multi={name:"The Multi-Potentialist",profile:"You are naturally adaptable and can succeed in multiple fields. You don’t fit perfectly into one category — and that’s your superpower.",strength:"Versatility, fast learning, varied interests.",weakness:"Difficulty choosing one path, risk of feeling lost.",advice:"Choose a major that gives flexibility, not a narrow specialization.",majors:["Business","Engineering (general)","Computer Science","Media","Psychology","Any major with broad career options"]};
+let answers=Array(questions.length).fill(null), index=0;
+const $=id=>document.getElementById(id);
+function show(id){["intro","quiz","result"].forEach(x=>$(x).classList.toggle("hidden",x!==id))}
+function render(){
+ const q=questions[index];$("sectionName").textContent=q.section;$("counter").textContent=`Question ${index+1} of ${questions.length}`;
+ $("qnum").textContent=`QUESTION ${String(index+1).padStart(2,"0")}`;$("prompt").textContent=q.q;
+ $("fill").style.width=`${(index/questions.length)*100}%`;
+ $("options").innerHTML="";
+ q.a.forEach((label,i)=>{const letter="ABCD"[i],el=document.createElement("label");el.className="option"+(answers[index]===letter?" selected":"");
+ el.innerHTML=`<input type="radio" name="answer" value="${letter}" ${answers[index]===letter?"checked":""}><span><b>${letter}.</b> ${label}</span>`;
+ el.addEventListener("click",()=>{answers[index]=letter;renderOptions();$("next").disabled=false});$("options").appendChild(el)});
+ $("back").disabled=index===0;$("next").textContent=index===questions.length-1?"See my result →":"Next →";$("next").disabled=!answers[index];
+}
+function renderOptions(){[...$("options").children].forEach((el,i)=>{el.classList.toggle("selected",answers[index]==="ABCD"[i]);el.querySelector("input").checked=answers[index]==="ABCD"[i]})}
+function calculate(){
+ const counts={A:0,B:0,C:0,D:0};answers.forEach(a=>counts[a]++);
+ const sorted=Object.entries(counts).sort((a,b)=>b[1]-a[1]);const max=sorted[0][1];
+ const near=sorted.filter(x=>max-x[1]<=1);
+ let result,key;
+ // Operational interpretation of the form's categories:
+ // broad balance = all scores within one point, or 3+ categories within one point of the lead.
+ if(max-Math.min(...Object.values(counts))<=1 || near.length>=3){result=multi;key="Multi-Potentialist";}
+ else if(near.length===2 && near[0][1]>=2 && near[1][1]>=2){key=near.map(x=>x[0]).sort().join("");result=mixed[key];}
+ else{key=sorted[0][0];result=types[key];}
+ $("greeting").textContent=$("name").value.trim()?`Here’s what your answers suggest, ${$("name").value.trim()}.`:"Here’s what your answers suggest.";
+ $("resultTitle").textContent=result.name;$("profile").textContent=result.profile;$("strength").textContent=result.strength;$("weakness").textContent=result.weakness;$("advice").textContent=result.advice;
+ $("majors").innerHTML=result.majors.map(m=>`<span class="pill">${m}</span>`).join("");
+ $("scoregrid").innerHTML=Object.entries(counts).map(([k,v])=>`<div class="score"><strong>${v}</strong><span>${k} answers</span></div>`).join("");
+ show("result");window.scrollTo({top:0,behavior:"smooth"});
+}
+$("start").onclick=()=>{show("quiz");index=0;render();window.scrollTo({top:0,behavior:"smooth"})};
+$("back").onclick=()=>{if(index>0){index--;render()}};
+$("next").onclick=()=>{if(!answers[index])return;if(index<questions.length-1){index++;render()}else calculate();window.scrollTo({top:0,behavior:"smooth"})};
+$("restart").onclick=()=>{answers=Array(questions.length).fill(null);index=0;show("intro");window.scrollTo({top:0,behavior:"smooth"})};
+$("print").onclick=()=>window.print();
+</script>
+</body>
+</html>
